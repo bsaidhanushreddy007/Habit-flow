@@ -1,27 +1,32 @@
 # HabitFlow Android
 
-A native Android starter project for the HabitFlow specification.
+GitHub-ready Android Studio project with a GitHub Actions workflow to build a debug APK.
 
-## Included
-- Kotlin + Jetpack Compose + Material 3
-- Room persistence for habits and daily logs
-- Four habit types: completion, measurable, duration, avoidance
-- Daily dashboard with completion progress
-- Add and archive habits
-- Habit completion / undo
-- JSON backup export/import foundation
-- Jetpack Glance widget scaffold
-- DataStore preferences dependency
-- WorkManager dependency for flexible background work
+## Generate the APK from GitHub
 
-## Build
-1. Install Android Studio (Ladybug or newer) and Android SDK.
-2. Open this folder in Android Studio.
-3. Allow Gradle sync to complete.
-4. Run the `app` configuration on a device or emulator.
+1. Download and extract this ZIP.
+2. Create a new GitHub repository (for example, `HabitFlow`).
+3. Upload **the contents of the extracted `HabitFlow` folder** to the repository root.
+   The `.github/workflows/android-apk.yml` file must be at that exact path.
+4. Commit the files to `main` (or `master`).
+5. Open the repository's **Actions** tab.
+6. Select **Build HabitFlow APK**.
+7. If it did not start automatically, choose **Run workflow**.
+8. Open the completed workflow run and scroll to **Artifacts**.
+9. Download `HabitFlow-debug-apk` and extract it. The installable file is `app-debug.apk`.
 
-The project uses Android Gradle Plugin 8.7.3 and compile SDK 35.
-A Gradle wrapper is not included; Android Studio can generate/download the matching Gradle distribution during sync.
+The workflow uses JDK 17 and Gradle 8.9, then runs `:app:assembleDebug`.
+No Gradle wrapper is required by this workflow because GitHub Actions installs Gradle directly.
 
-## Important
-This is the first source-code delivery, not a prebuilt APK. Calendar analytics, advanced streak/grace-day policy, scheduled notifications, full-size widget actions, achievement engine, CSV export, and production-grade backup validation remain planned implementation work. They should be completed and tested before treating this as a release build.
+## Build locally
+
+Open the project folder in Android Studio and allow it to sync. Run the `app` configuration
+on an Android device or emulator.
+
+## Current implementation status
+
+This is an initial project scaffold, not the fully completed HabitFlow 1.0 specification.
+It currently includes the Compose dashboard, Room-backed habit creation and daily completion,
+four habit type choices, and a basic Glance widget scaffold. Calendar analytics, advanced
+streak/grace-day logic, complete widget interactions, production reminders, and robust
+backup/restore still require implementation and testing.
