@@ -11,7 +11,7 @@ import androidx.glance.background
 import androidx.glance.layout.*
 import androidx.glance.text.Text
 import androidx.glance.unit.ColorProvider
-import androidx.glance.unit.dp
+import androidx.compose.ui.unit.dp
 
 class HabitFlowWidget : GlanceAppWidget() {
 
