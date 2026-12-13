@@ -1,32 +1,15 @@
-# HabitFlow Android
+# HabitFlow 1.0 source bundle
 
-GitHub-ready Android Studio project with a GitHub Actions workflow to build a debug APK.
+Native Android habit tracker built with Kotlin, Jetpack Compose, Room and Glance.
 
-## Generate the APK from GitHub
+## Build
+1. Upload the contents of this folder into the root of `bsaidhanushreddy007/Habit-flow` (merge/replace matching files; do not upload the outer ZIP folder).
+2. Keep the existing Gradle wrapper files if present. The repository workflow uses Gradle on GitHub Actions.
+3. Commit to `main`, then open Actions → Build HabitFlow APK.
+4. Download the `HabitFlow-debug-apk` artifact and install `app-debug.apk`.
 
-1. Download and extract this ZIP.
-2. Create a new GitHub repository (for example, `HabitFlow`).
-3. Upload **the contents of the extracted `HabitFlow` folder** to the repository root.
-   The `.github/workflows/android-apk.yml` file must be at that exact path.
-4. Commit the files to `main` (or `master`).
-5. Open the repository's **Actions** tab.
-6. Select **Build HabitFlow APK**.
-7. If it did not start automatically, choose **Run workflow**.
-8. Open the completed workflow run and scroll to **Artifacts**.
-9. Download `HabitFlow-debug-apk` and extract it. The installable file is `app-debug.apk`.
+## Data compatibility
+The Room schema intentionally remains at database version 1 and keeps the existing `habits` and `habit_logs` columns. This avoids a destructive migration of the installed prototype database.
 
-The workflow uses JDK 17 and Gradle 8.9, then runs `:app:assembleDebug`.
-No Gradle wrapper is required by this workflow because GitHub Actions installs Gradle directly.
-
-## Build locally
-
-Open the project folder in Android Studio and allow it to sync. Run the `app` configuration
-on an Android device or emulator.
-
-## Current implementation status
-
-This is an initial project scaffold, not the fully completed HabitFlow 1.0 specification.
-It currently includes the Compose dashboard, Room-backed habit creation and daily completion,
-four habit type choices, and a basic Glance widget scaffold. Calendar analytics, advanced
-streak/grace-day logic, complete widget interactions, production reminders, and robust
-backup/restore still require implementation and testing.
+## Current implementation notes
+This is a substantial first full-screen implementation, but not every item in the frozen product blueprint is production-complete. The current rank is derived from total completion records; rank thresholds are simple milestones. Weekly quests are starter templates and custom quests are in-memory UI state. Calendar displays recorded completion dates. Insights show basic completion aggregates. The widget remains a static Glance surface, exact-time reminders and full JSON/CSV backup workflows still need a later pass. Measurable and duration habit types currently record completion rather than partial incremental progress. Test before relying on it for long-term records.
